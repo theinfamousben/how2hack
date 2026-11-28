@@ -1,8 +1,12 @@
 using Godot;
 using System.Collections.Generic;
+using How2Hack.Scripts;
+using Error = Godot.Error;
 
 public partial class ScriptManager : Node
 {
+	public ErrorHelper e;
+	
 	[Signal]
 	public delegate void ScriptReloadedEventHandler(string scriptName, bool success, string message);
 
@@ -27,7 +31,7 @@ public partial class ScriptManager : Node
 
 		_scriptsDir = baseDir.PathJoin
 			(IsEditor() 
-				? "exposed_scripts" 
+				? "exposed_scripts"
 				: "scripts"
 			);
 		DirAccess.MakeDirRecursiveAbsolute(_scriptsDir);
@@ -35,8 +39,7 @@ public partial class ScriptManager : Node
 
 	public void RegisterRule(string scriptName)
 	{
-		if (!_instances.ContainsKey(scriptName))
-			_instances[scriptName] = null;
+		_instances.TryAdd(scriptName, null);
 
 		string target = _scriptsDir.PathJoin($"{scriptName}.gd");
 		if (!FileAccess.FileExists(target))
@@ -115,6 +118,7 @@ public partial class ScriptManager : Node
 			if (code.Contains(token))
 			{
 				EmitSignal(SignalName.ScriptReloaded, scriptName, false, $"Blocked keyword: {token}");
+				e.ThrowOnce(Errors.CommandCheckFailedBlockedKeyword, this.ToString());
 				return;
 			}
 		}
@@ -125,17 +129,11 @@ public partial class ScriptManager : Node
 		if (dyn.Reload() != Error.Ok)
 		{
 			EmitSignal(SignalName.ScriptReloaded, scriptName, false, $"Syntax error in {scriptName}.gd");
+			e.ThrowOnce(Errors.CommandCheckFailedSyntaxError, this.ToString());
 			return;
 		}
 
 		_instances[scriptName] = dyn.New().AsGodotObject();
 		EmitSignal(SignalName.ScriptReloaded, scriptName, true, $"Reloaded {scriptName}.gd");
-	}
-
-	public void OnScriptReloaded(string scriptName, bool success, string message)
-	{
-		if (success) return;
-
-		GD.PrintErr(message); // todo: refine
 	}
 }

@@ -7,25 +7,31 @@ public class ErrorHelper
 {
     public readonly List<Error> errors = 
     [
-        new("Camera Clamps Not Set", Errors.CameraClampsNotSet),
-        new("Outline Material Not Set", Errors.OutlineMaterialNotSet)
+        new("Command Check Failed", Errors.CommandCheckFailedUnknown),
+        new("Command Check Failed: Blocked Keyword", Errors.CommandCheckFailedBlockedKeyword),
+        new("Command Check Failed: Syntax Error", Errors.CommandCheckFailedSyntaxError)
     ];
 
-    public void ThrowOnce(Error e, string caller = "[not set]", bool display = false)
+    public void ThrowOnce(Error e, string caller = "[not set]", string messageOverride = null, bool display = false)
     {
         if (e.thrown) return;
-        Throw(e, caller);
+        Throw(e, caller, messageOverride, display);
         GetError(e.errorEnum).thrown = true;
     }
 
-    public void ThrowOnce(Errors errorEnum, string caller = "[not set]", bool display = false) => ThrowOnce(GetError(errorEnum), caller, display);
+    public void ThrowOnce(Errors errorEnum, string caller = "[not set]", string messageOverride = null, bool display = false) 
+        => ThrowOnce(GetError(errorEnum), caller, messageOverride, display);
 
-    public void Throw(Error e, string caller = "[not set]", bool display = false)
+    public void Throw(Error e, string caller = "[not set]", string messageOverride = null, bool display = false)
     {
-        GD.PrintErr($"{caller}: {e.msg}");
+        string msg = e.msg;
+        if (messageOverride != null)
+            msg = messageOverride;
+        GD.PrintErr($"{caller}: {msg}");
     }
 
-    public void Throw(Errors errorEnum, string caller = "[not set]", bool display = false) => Throw(GetError(errorEnum), caller, display);
+    public void Throw(Errors errorEnum, string caller = "[not set]", string messageOverride = null, bool display = false) 
+        => Throw(GetError(errorEnum), caller, messageOverride, display);
 
     public Error GetError(Errors e) => errors.Find(error => error.errorEnum == e);
 }
@@ -45,6 +51,7 @@ public class Error
 }
 public enum Errors
 {
-    CameraClampsNotSet,
-    OutlineMaterialNotSet
+    CommandCheckFailedUnknown,
+    CommandCheckFailedBlockedKeyword,
+    CommandCheckFailedSyntaxError,
 }

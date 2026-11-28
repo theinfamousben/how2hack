@@ -1,6 +1,68 @@
-[gd_scene format=3 uid="uid://c8dmfonnoju3e"]
+[gd_scene format=4 uid="uid://c8dmfonnoju3e"]
 
-[ext_resource type="Script" uid="uid://1yjdu4eb4x1f" path="res://Scripts/Levels/Level1.cs" id="1_0ryud"]
+[ext_resource type="Script" uid="uid://c42662kr6xvpa" path="res://Scripts/Levels/Level2.cs" id="1_smuj1"]
+[ext_resource type="Texture2D" uid="uid://nav5xnn8mqlp" path="res://lol.png" id="2_smuj1"]
+[ext_resource type="Script" uid="uid://qxuhvjao4hcc" path="res://Scripts/Player.cs" id="3_5iseo"]
+[ext_resource type="Texture2D" uid="uid://ds70inwxnhbnq" path="res://icon.svg" id="4_4rk67"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_f8qf7"]
+texture = ExtResource("2_smuj1")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+
+[sub_resource type="TileSet" id="TileSet_ega07"]
+tile_size = Vector2i(32, 32)
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_f8qf7")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ec46e"]
+size = Vector2(32, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ega07"]
+size = Vector2(32, 32)
 
 [node name="Level2" type="Node2D" unique_id=344615381]
-script = ExtResource("1_0ryud")
+script = ExtResource("1_smuj1")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=166962354]
+tile_map_data = PackedByteArray("AAD//wEAAAAAAAAAAAD+/wEAAAAAAAAAAAD9/wEAAAAAAAAAAAD8/wEAAAAAAAAAAAD7/wEAAAAAAAAAAAAAAAEAAAAAAAAAAAABAAEAAAAAAAAAAAACAAEAAAAAAAAAAAADAAEAAAAAAAAAAAAEAAEAAAAAAAAAAAAFAAEAAAAAAAAAAAAGAAEAAAAAAAAAAAAHAAEAAAAAAAAAAAAIAAEAAAAAAAAAAAAJAAEAAAAAAAAAAAAKAAEAAAAAAAAAAAALAAEAAAAAAAAAAAAMAAEAAAAAAAAAAAAjAAEAAAAAAAAAAAAkAAEAAAAAAAAAAAAlAAEAAAAAAAAAAAAmAAEAAAAAAAAAAAAnAAEAAAAAAAAAAAAoAAEAAAAAAAAAAAApAAEAAAAAAAAAAAAqAAEAAAAAAAAAAAArAAEAAAAAAAAAAAAsAAEAAAAAAAAAAAAtAAEAAAAAAAAAAAAuAAEAAAAAAAAAAAA=")
+tile_set = SubResource("TileSet_ega07")
+rendering_quadrant_size = 32
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=603981607 groups=["player"]]
+position = Vector2(1, 16)
+script = ExtResource("3_5iseo")
+
+[node name="Sprite2D" type="Sprite2D" parent="Player" unique_id=506851431]
+scale = Vector2(0.24999999, 0.25)
+texture = ExtResource("4_4rk67")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1192827015]
+shape = SubResource("RectangleShape2D_ec46e")
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=282233578]
+
+[node name="Label" type="Label" parent="." unique_id=1842195398]
+offset_left = -120.0
+offset_top = -88.0
+offset_right = 160.0
+offset_bottom = -13.0
+theme_override_constants/line_spacing = -2
+theme_override_constants/paragraph_spacing = 4
+text = "Let's see you trying to get to the other side!
+(Left/Right to move, space to jump)"
+autowrap_mode = 2
+
+[node name="NextLevelTrigger" type="Area2D" parent="." unique_id=125348107]
+position = Vector2(1440, 16)
+
+[node name="Sprite2D" type="Sprite2D" parent="NextLevelTrigger" unique_id=483302464]
+position = Vector2(-0.00012207031, 0)
+scale = Vector2(0.25000033, 0.25)
+texture = ExtResource("4_4rk67")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NextLevelTrigger" unique_id=715681294]
+shape = SubResource("RectangleShape2D_ega07")
+
+[connection signal="body_entered" from="NextLevelTrigger" to="." method="OnTrigger"]
