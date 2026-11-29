@@ -2,10 +2,10 @@
 
 [ext_resource type="Script" uid="uid://c42662kr6xvpa" path="res://Scripts/Levels/Level2.cs" id="1_smuj1"]
 [ext_resource type="Texture2D" uid="uid://nav5xnn8mqlp" path="res://lol.png" id="2_smuj1"]
-[ext_resource type="Script" uid="uid://qxuhvjao4hcc" path="res://Scripts/Player.cs" id="3_5iseo"]
+[ext_resource type="Script" uid="uid://c11wkup4c1swh" path="res://Scripts/Levels/Level2Player.cs" id="3_smuj1"]
 [ext_resource type="Texture2D" uid="uid://ds70inwxnhbnq" path="res://icon.svg" id="4_4rk67"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_f8qf7"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_smuj1"]
 texture = ExtResource("2_smuj1")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
@@ -14,7 +14,7 @@ texture_region_size = Vector2i(32, 32)
 [sub_resource type="TileSet" id="TileSet_ega07"]
 tile_size = Vector2i(32, 32)
 physics_layer_0/collision_layer = 1
-sources/0 = SubResource("TileSetAtlasSource_f8qf7")
+sources/0 = SubResource("TileSetAtlasSource_smuj1")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ec46e"]
 size = Vector2(32, 32)
@@ -32,7 +32,7 @@ rendering_quadrant_size = 32
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=603981607 groups=["player"]]
 position = Vector2(1, 16)
-script = ExtResource("3_5iseo")
+script = ExtResource("3_smuj1")
 
 [node name="Sprite2D" type="Sprite2D" parent="Player" unique_id=506851431]
 scale = Vector2(0.24999999, 0.25)

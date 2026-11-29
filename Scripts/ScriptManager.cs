@@ -5,32 +5,31 @@ using Error = Godot.Error;
 
 public partial class ScriptManager : Node
 {
-	public ErrorHelper e;
+	private static ErrorHelper E { get; } = new();
 	
 	[Signal]
 	public delegate void ScriptReloadedEventHandler(string scriptName, bool success, string message);
 
 	private static readonly string[] BannedTokens =
-	{
+	[
 		"OS", "FileAccess", "DirAccess", "ProjectSettings",
 		"Engine", "ClassDB", "load(", "preload(", "while "
-	};
+	];
 
 	private string _scriptsDir;
 	private readonly Dictionary<string, GodotObject> _instances = new();
 	private readonly Dictionary<string, ulong> _mtimes = new();
 	private double _pollTimer;
-
-	private static bool IsEditor() => OS.HasFeature("editor");
+	private static readonly bool IsEditor = OS.HasFeature("editor");
 
 	public override void _Ready()
 	{
-		string baseDir = IsEditor()
+		var baseDir = IsEditor
 			? ProjectSettings.GlobalizePath("res://")
 			: OS.GetExecutablePath().GetBaseDir();
 
 		_scriptsDir = baseDir.PathJoin
-			(IsEditor() 
+			(IsEditor
 				? "exposed_scripts"
 				: "scripts"
 			);
@@ -40,13 +39,14 @@ public partial class ScriptManager : Node
 	public void RegisterRule(string scriptName)
 	{
 		_instances.TryAdd(scriptName, null);
-
+		
 		string target = _scriptsDir.PathJoin($"{scriptName}.gd");
 		if (!FileAccess.FileExists(target))
 			ResetRule(scriptName);
 		else
 			ReloadFromDisk(scriptName, target);
 	}
+	
 	public void ResetRule(string scriptName)
 	{
 		string template = $"res://default_scripts/{scriptName}.gd.txt";
@@ -67,18 +67,6 @@ public partial class ScriptManager : Node
 
 		ReloadFromDisk(scriptName, target);
 	}
-
-	// old from ai
-	// public void ResetRule(string scriptName)
-	// {
-	// 	GD.Print("resetting");
-	// 	string template = $"res://default_scripts/{scriptName}.gd.txt";
-	// 	string target = _scriptsDir.PathJoin($"{scriptName}.gd");
-	//
-	// 	using var file = FileAccess.Open(target, FileAccess.ModeFlags.Write);
-	// 	file.StoreString(FileAccess.GetFileAsString(template));
-	// 	ReloadFromDisk(scriptName, target);
-	// }
 
 	public Variant CallRule(string scriptName, string method, Godot.Collections.Array args = null, Variant fallback = default)
 	{
@@ -118,7 +106,7 @@ public partial class ScriptManager : Node
 			if (code.Contains(token))
 			{
 				EmitSignal(SignalName.ScriptReloaded, scriptName, false, $"Blocked keyword: {token}");
-				e.ThrowOnce(Errors.CommandCheckFailedBlockedKeyword, this.ToString());
+				E.ThrowOnce(Errors.CommandCheckFailedBlockedKeyword, this.ToString());
 				return;
 			}
 		}
@@ -129,7 +117,7 @@ public partial class ScriptManager : Node
 		if (dyn.Reload() != Error.Ok)
 		{
 			EmitSignal(SignalName.ScriptReloaded, scriptName, false, $"Syntax error in {scriptName}.gd");
-			e.ThrowOnce(Errors.CommandCheckFailedSyntaxError, this.ToString());
+			E.ThrowOnce(Errors.CommandCheckFailedSyntaxError, this.ToString());
 			return;
 		}
 

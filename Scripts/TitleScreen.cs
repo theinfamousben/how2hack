@@ -14,12 +14,12 @@ public partial class TitleScreen : Control
 		quitGameButon = GetNode<Button>("StartGameButton");
 	}
 
-	public void OnStartGame()
+	private void OnStartGame()
 	{
 		GetTree().ChangeSceneToFile("res://Scenes/Disclaimer.tscn");
 	}
 
-	public void OnQuitGame()
+	private void OnQuitGame()
 	{
 		GetTree().Quit();
 	}

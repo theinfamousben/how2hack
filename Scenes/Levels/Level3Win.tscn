@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://b2b8o6tb1eodf"]
+
+[ext_resource type="Script" uid="uid://cfy0jwe4uhyfk" path="res://Scripts/Levels/Level3Win.cs" id="1_bdlgs"]
+
+[node name="Level3Win" type="Control" unique_id=1796048308]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_bdlgs")
+
+[node name="Label" type="Label" parent="." unique_id=756911355]
+layout_mode = 0
+offset_left = 288.0
+offset_top = 200.0
+offset_right = 825.0
+offset_bottom = 288.0
+theme_override_font_sizes/font_size = 64
+text = "Yay you win !!!"
+
+[node name="Button" type="Button" parent="." unique_id=1848359595]
+layout_mode = 0
+offset_left = 376.0
+offset_top = 296.0
+offset_right = 664.0
+offset_bottom = 424.0
+text = "continue"
+
+[connection signal="pressed" from="Button" to="." method="OnTryAgain"]

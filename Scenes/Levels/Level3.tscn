@@ -1,3 +1,57 @@
-[gd_scene format=3 uid="uid://eimg11kcos6l"]
+[gd_scene format=4 uid="uid://eimg11kcos6l"]
+
+[ext_resource type="Script" uid="uid://gvuh33wr0r6f" path="res://Scripts/Levels/Level3.cs" id="1_3gtua"]
+[ext_resource type="Script" uid="uid://6eb8y84wkrut" path="res://Scripts/Levels/Level3Player.cs" id="2_3gtua"]
+[ext_resource type="Texture2D" uid="uid://ds70inwxnhbnq" path="res://icon.svg" id="2_y6rnf"]
+[ext_resource type="Texture2D" uid="uid://nav5xnn8mqlp" path="res://lol.png" id="3_c01y6"]
+[ext_resource type="Script" uid="uid://dxjxfbxjv27ta" path="res://Scripts/Enemy.cs" id="4_3gtua"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c01y6"]
+size = Vector2(32, 32)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0kf4d"]
+texture = ExtResource("3_c01y6")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+
+[sub_resource type="TileSet" id="TileSet_ve7n4"]
+tile_size = Vector2i(32, 32)
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_0kf4d")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a1n5f"]
+size = Vector2(32, 32)
 
 [node name="Level3" type="Node2D" unique_id=1623165818]
+script = ExtResource("1_3gtua")
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=601471494 groups=["player"]]
+position = Vector2(1, 16)
+script = ExtResource("2_3gtua")
+
+[node name="Sprite2D" type="Sprite2D" parent="Player" unique_id=493459029]
+scale = Vector2(0.24999999, 0.25)
+texture = ExtResource("2_y6rnf")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1731698663]
+shape = SubResource("RectangleShape2D_c01y6")
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=2007844136]
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=723000320]
+tile_map_data = PackedByteArray("AAD//wEAAAAAAAAAAAD+/wEAAAAAAAAAAAD9/wEAAAAAAAAAAAD8/wEAAAAAAAAAAAD7/wEAAAAAAAAAAAAAAAEAAAAAAAAAAAABAAEAAAAAAAAAAAACAAEAAAAAAAAAAAADAAEAAAAAAAAAAAAEAAEAAAAAAAAAAAAFAAEAAAAAAAAAAAAGAAEAAAAAAAAAAAAHAAEAAAAAAAAAAAAIAAEAAAAAAAAAAAAJAAEAAAAAAAAAAAAKAAEAAAAAAAAAAAALAAEAAAAAAAAAAAAMAAEAAAAAAAAAAAAjAAEAAAAAAAAAAAAkAAEAAAAAAAAAAAAlAAEAAAAAAAAAAAAmAAEAAAAAAAAAAAAnAAEAAAAAAAAAAAAoAAEAAAAAAAAAAAApAAEAAAAAAAAAAAAqAAEAAAAAAAAAAAArAAEAAAAAAAAAAAAsAAEAAAAAAAAAAAAtAAEAAAAAAAAAAAAuAAEAAAAAAAAAAAANAAEAAAAAAAAAAAAOAAEAAAAAAAAAAAAPAAEAAAAAAAAAAAAQAAEAAAAAAAAAAAARAAEAAAAAAAAAAAASAAEAAAAAAAAAAAATAAEAAAAAAAAAAAAUAAEAAAAAAAAAAAAVAAEAAAAAAAAAAAAWAAEAAAAAAAAAAAAXAAEAAAAAAAAAAAAYAAEAAAAAAAAAAAAZAAEAAAAAAAAAAAAaAAEAAAAAAAAAAAAbAAEAAAAAAAAAAAAcAAEAAAAAAAAAAAAdAAEAAAAAAAAAAAAeAAEAAAAAAAAAAAAfAAEAAAAAAAAAAAAgAAEAAAAAAAAAAAAhAAEAAAAAAAAAAAAiAAEAAAAAAAAAAAA=")
+tile_set = SubResource("TileSet_ve7n4")
+rendering_quadrant_size = 32
+
+[node name="Enemy" type="CharacterBody2D" parent="." unique_id=1388069339]
+position = Vector2(488, 16)
+script = ExtResource("4_3gtua")
+
+[node name="Sprite2D" type="Sprite2D" parent="Enemy" unique_id=2066195142]
+position = Vector2(7.390976e-06, 1.1368684e-13)
+scale = Vector2(0.24999996, 0.24999996)
+texture = ExtResource("2_y6rnf")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy" unique_id=286556330]
+shape = SubResource("RectangleShape2D_a1n5f")

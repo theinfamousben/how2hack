@@ -15,7 +15,7 @@ public partial class Test : Node2D
 		GD.Print(CheckTarget(67));
 	}
 
-	bool CheckTarget(int i)
+	private bool CheckTarget(int i)
 	{
 		return (bool)scriptManager.CallRule("test_file", "return_true", [i], false);
 	}

@@ -5,18 +5,12 @@ namespace How2Hack.Scripts;
 
 public partial class Player : CharacterBody2D
 {
-	private ScriptManager _scriptManager;
-	private Area2D _nextLevelTrigger;
-	private Level2 _controller;
+	protected ScriptManager ScriptManager;
 
 	public override void _Ready()
 	{
-		_scriptManager = GetNode<ScriptManager>("/root/ScriptManager");
-		_nextLevelTrigger = GetNode<Area2D>("../NextLevelTrigger");
-		_controller = GetNode<Level2>("../");
-		
-		
-		_scriptManager.RegisterRule("player");
+		ScriptManager = GetNode<ScriptManager>("/root/ScriptManager");
+		ScriptManager.RegisterRule("player");
 	}
 
 	public override void _PhysicsProcess(double delta)
@@ -24,16 +18,16 @@ public partial class Player : CharacterBody2D
 		Vector2 velocity = Velocity;
 
 		// Add Gravity
-		velocity += (Vector2)_scriptManager
+		velocity += (Vector2)ScriptManager
 			.CallRule("player", "set_gravity", [(float)delta, this], 0);
 
 		// Handle Jump.
 		if (Input.IsActionJustPressed("ui_accept") && IsOnFloor())
 		{
-			velocity.Y = (float)_scriptManager.CallRule("player", "get_jump_vel", [], 0);
+			velocity.Y = (float)ScriptManager.CallRule("player", "get_jump_vel", [], 0);
 		}
 
-		var speed = (float)_scriptManager.CallRule("player", "get_speed", [], 0);
+		var speed = (float)ScriptManager.CallRule("player", "get_speed", [], 0);
 		
 		// Get the input direction and handle the movement/deceleration.
 		// As good practice, you should replace UI actions with custom gameplay actions.
@@ -53,15 +47,11 @@ public partial class Player : CharacterBody2D
 
 		if (Position.Y > 3000) Position = Vector2.Zero;
 		
-		if (IsCollisionShapeInsideArea(_nextLevelTrigger, this))
-			_controller.NextLevel();
-		
 	}
 
-	bool IsCollisionShapeInsideArea(Area2D area, Node2D target)
+	protected virtual bool IsCollisionShapeInsideArea(Area2D area, Node2D target)
 	{
 		var overlapping = area.GetOverlappingBodies();
 		return overlapping.Contains(target);
 	}
-
 }

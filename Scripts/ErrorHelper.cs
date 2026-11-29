@@ -5,24 +5,26 @@ namespace How2Hack.Scripts;
 
 public class ErrorHelper
 {
-    public readonly List<Error> errors = 
+    private const string PlaceholderCaller = "[not set]";
+    
+    public readonly List<Error> Errors = 
     [
-        new("Command Check Failed", Errors.CommandCheckFailedUnknown),
-        new("Command Check Failed: Blocked Keyword", Errors.CommandCheckFailedBlockedKeyword),
-        new("Command Check Failed: Syntax Error", Errors.CommandCheckFailedSyntaxError)
+        new("Command Check Failed", Scripts.Errors.CommandCheckFailedUnknown),
+        new("Command Check Failed: Blocked Keyword", Scripts.Errors.CommandCheckFailedBlockedKeyword),
+        new("Command Check Failed: Syntax Error", Scripts.Errors.CommandCheckFailedSyntaxError)
     ];
-
-    public void ThrowOnce(Error e, string caller = "[not set]", string messageOverride = null, bool display = false)
+    
+    public void ThrowOnce(Error e, string caller = PlaceholderCaller, string messageOverride = null, bool display = false)
     {
         if (e.thrown) return;
         Throw(e, caller, messageOverride, display);
         GetError(e.errorEnum).thrown = true;
     }
 
-    public void ThrowOnce(Errors errorEnum, string caller = "[not set]", string messageOverride = null, bool display = false) 
+    public void ThrowOnce(Errors errorEnum, string caller = PlaceholderCaller, string messageOverride = null, bool display = false) 
         => ThrowOnce(GetError(errorEnum), caller, messageOverride, display);
 
-    public void Throw(Error e, string caller = "[not set]", string messageOverride = null, bool display = false)
+    public void Throw(Error e, string caller = PlaceholderCaller, string messageOverride = null, bool display = false)
     {
         string msg = e.msg;
         if (messageOverride != null)
@@ -30,10 +32,10 @@ public class ErrorHelper
         GD.PrintErr($"{caller}: {msg}");
     }
 
-    public void Throw(Errors errorEnum, string caller = "[not set]", string messageOverride = null, bool display = false) 
+    public void Throw(Errors errorEnum, string caller = PlaceholderCaller, string messageOverride = null, bool display = false) 
         => Throw(GetError(errorEnum), caller, messageOverride, display);
 
-    public Error GetError(Errors e) => errors.Find(error => error.errorEnum == e);
+    public Error GetError(Errors e) => Errors.Find(error => error.errorEnum == e);
 }
 
 public class Error

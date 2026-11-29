@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://daq7acshnd1a2"]
+
+[ext_resource type="Script" uid="uid://ds810peg4imwb" path="res://Scripts/Level3Lose.cs" id="1_u67ln"]
+
+[node name="Level3Lose" type="Control" unique_id=1796048308]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_u67ln")
+
+[node name="Label" type="Label" parent="." unique_id=756911355]
+layout_mode = 0
+offset_left = 288.0
+offset_top = 200.0
+offset_right = 825.0
+offset_bottom = 288.0
+theme_override_font_sizes/font_size = 64
+text = "imagine losing lol"
+
+[node name="Button" type="Button" parent="." unique_id=1848359595]
+layout_mode = 0
+offset_left = 376.0
+offset_top = 296.0
+offset_right = 664.0
+offset_bottom = 424.0
+text = "try again"
+
+[connection signal="pressed" from="Button" to="." method="OnTryAgain"]
