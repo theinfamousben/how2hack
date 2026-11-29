@@ -34,6 +34,7 @@ public partial class Level1 : Node2D
 
 	private bool CheckTarget() => (bool)scriptManager.CallRule("level_1", "check", [], false);
 
+	// ReSharper disable once AsyncVoidMethod
 	private async void RunScriptedScene()
 	{
 		await TextCycle("Get out.");

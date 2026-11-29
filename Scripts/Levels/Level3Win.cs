@@ -4,5 +4,5 @@ namespace How2Hack.Scripts.Levels;
 
 public partial class Level3Win : Control
 {
-	public void OnTryAgain() => GetTree().ChangeSceneToFile("");
+	private void OnTryAgain() => GetTree().ChangeSceneToFile("res://Scenes/Levels/Level4.tscn");
 }

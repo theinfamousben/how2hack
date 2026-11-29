@@ -5,12 +5,12 @@ namespace How2Hack.Scripts;
 
 public partial class Enemy : CharacterBody2D
 {
-	public float DetectionRange { get; set; } = 600.0f;
-	public float AttackRange { get; set; } = 40.0f;
-	public float MoveSpeed { get; set; } = 150.0f;
-	public float AttackCooldown { get; set; } = 2.0f;
+	private float DetectionRange { get; set; } = 600.0f;
+	private float AttackRange { get; set; } = 40.0f;
+	private float MoveSpeed { get; set; } = 150.0f;
+	private float AttackCooldown { get; set; } = 2.0f;
 
-	public bool HasTarget { get; private set; }
+	private bool HasTarget { get; set; }
 
 	private double attackTimer;
 	private Level3 controller;

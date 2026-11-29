@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://nav5xnn8mqlp" path="res://lol.png" id="2_smuj1"]
 [ext_resource type="Script" uid="uid://c11wkup4c1swh" path="res://Scripts/Levels/Level2Player.cs" id="3_smuj1"]
 [ext_resource type="Texture2D" uid="uid://ds70inwxnhbnq" path="res://icon.svg" id="4_4rk67"]
+[ext_resource type="Texture2D" uid="uid://dml8ik7np88e4" path="res://hepi.png" id="4_5iseo"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_smuj1"]
 texture = ExtResource("2_smuj1")
@@ -35,10 +36,12 @@ position = Vector2(1, 16)
 script = ExtResource("3_smuj1")
 
 [node name="Sprite2D" type="Sprite2D" parent="Player" unique_id=506851431]
-scale = Vector2(0.24999999, 0.25)
-texture = ExtResource("4_4rk67")
+texture_filter = 1
+position = Vector2(-1, 0)
+texture = ExtResource("4_5iseo")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1192827015]
+position = Vector2(-1, 0)
 shape = SubResource("RectangleShape2D_ec46e")
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=282233578]

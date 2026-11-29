@@ -1,7 +1,7 @@
-using Godot;
 using System.Collections.Generic;
-using How2Hack.Scripts;
-using Error = Godot.Error;
+using Godot;
+
+namespace How2Hack.Scripts;
 
 public partial class ScriptManager : Node
 {
@@ -16,10 +16,10 @@ public partial class ScriptManager : Node
 		"Engine", "ClassDB", "load(", "preload(", "while "
 	];
 
-	private string _scriptsDir;
-	private readonly Dictionary<string, GodotObject> _instances = new();
-	private readonly Dictionary<string, ulong> _mtimes = new();
-	private double _pollTimer;
+	private string scriptsDir;
+	private readonly Dictionary<string, GodotObject> instances = new();
+	private readonly Dictionary<string, ulong> mtimes = new();
+	private double pollTimer;
 	private static readonly bool IsEditor = OS.HasFeature("editor");
 
 	public override void _Ready()
@@ -28,19 +28,19 @@ public partial class ScriptManager : Node
 			? ProjectSettings.GlobalizePath("res://")
 			: OS.GetExecutablePath().GetBaseDir();
 
-		_scriptsDir = baseDir.PathJoin
-			(IsEditor
-				? "exposed_scripts"
-				: "scripts"
-			);
-		DirAccess.MakeDirRecursiveAbsolute(_scriptsDir);
+		scriptsDir = baseDir.PathJoin
+		(IsEditor
+			? "exposed_scripts"
+			: "scripts"
+		);
+		DirAccess.MakeDirRecursiveAbsolute(scriptsDir);
 	}
 
 	public void RegisterRule(string scriptName)
 	{
-		_instances.TryAdd(scriptName, null);
+		instances.TryAdd(scriptName, null);
 		
-		string target = _scriptsDir.PathJoin($"{scriptName}.gd");
+		string target = scriptsDir.PathJoin($"{scriptName}.gd");
 		if (!FileAccess.FileExists(target))
 			ResetRule(scriptName);
 		else
@@ -50,7 +50,7 @@ public partial class ScriptManager : Node
 	public void ResetRule(string scriptName)
 	{
 		string template = $"res://default_scripts/{scriptName}.gd.txt";
-		string target = _scriptsDir.PathJoin($"{scriptName}.gd");
+		string target = scriptsDir.PathJoin($"{scriptName}.gd");
 
 		if (!FileAccess.FileExists(template))
 		{
@@ -70,7 +70,7 @@ public partial class ScriptManager : Node
 
 	public Variant CallRule(string scriptName, string method, Godot.Collections.Array args = null, Variant fallback = default)
 	{
-		if (_instances.TryGetValue(scriptName, out GodotObject inst) && inst != null && inst.HasMethod(method))
+		if (instances.TryGetValue(scriptName, out GodotObject inst) && inst != null && inst.HasMethod(method))
 		{
 			return inst.Callv(method, args ?? new Godot.Collections.Array());
 		}
@@ -80,16 +80,16 @@ public partial class ScriptManager : Node
 
 	public override void _Process(double delta)
 	{
-		_pollTimer += delta;
-		if (_pollTimer < 0.5)
+		pollTimer += delta;
+		if (pollTimer < 0.5)
 			return;
-		_pollTimer = 0.0;
+		pollTimer = 0.0;
 
-		foreach (string scriptName in _instances.Keys)
+		foreach (string scriptName in instances.Keys)
 		{
-			string path = _scriptsDir.PathJoin($"{scriptName}.gd");
+			string path = scriptsDir.PathJoin($"{scriptName}.gd");
 			ulong mtime = FileAccess.GetModifiedTime(path);
-			if (!_mtimes.TryGetValue(scriptName, out ulong lastMtime) || mtime != lastMtime)
+			if (!mtimes.TryGetValue(scriptName, out ulong lastMtime) || mtime != lastMtime)
 			{
 				ReloadFromDisk(scriptName, path);
 			}
@@ -98,7 +98,7 @@ public partial class ScriptManager : Node
 
 	private void ReloadFromDisk(string scriptName, string path)
 	{
-		_mtimes[scriptName] = FileAccess.GetModifiedTime(path);
+		mtimes[scriptName] = FileAccess.GetModifiedTime(path);
 		string code = FileAccess.GetFileAsString(path);
 
 		foreach (string token in BannedTokens)
@@ -114,14 +114,14 @@ public partial class ScriptManager : Node
 		var dyn = new GDScript();
 		dyn.SourceCode = code;
 
-		if (dyn.Reload() != Error.Ok)
+		if (dyn.Reload() != Godot.Error.Ok)
 		{
 			EmitSignal(SignalName.ScriptReloaded, scriptName, false, $"Syntax error in {scriptName}.gd");
 			E.ThrowOnce(Errors.CommandCheckFailedSyntaxError, this.ToString());
 			return;
 		}
 
-		_instances[scriptName] = dyn.New().AsGodotObject();
+		instances[scriptName] = dyn.New().AsGodotObject();
 		EmitSignal(SignalName.ScriptReloaded, scriptName, true, $"Reloaded {scriptName}.gd");
 	}
 }

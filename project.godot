@@ -18,6 +18,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 ScriptManager="*uid://dv5tktb4v60m6"
+Global="*uid://dsrbma0o5k1wb"
 
 [display]
 
